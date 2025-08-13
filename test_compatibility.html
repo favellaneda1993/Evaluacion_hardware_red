@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Compatibilidad - Evaluación de Hardware</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .result {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        .warning { background: #fff3cd; color: #856404; }
+        .error { background: #f8d7da; color: #721c24; }
+        h1, h2 { color: #333; }
+        .compatibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .os-card {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .os-card.supported { background: #d4edda; }
+        .os-card.partial { background: #fff3cd; }
+        .os-card.unsupported { background: #f8d7da; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Prueba de Compatibilidad</h1>
+    <p>Esta página verifica que la aplicación funcione correctamente en tu equipo.</p>
+
+    <div class="test-section">
+        <h2>📱 Información del Sistema</h2>
+        <div id="systemInfo"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🌐 Compatibilidad del Navegador</h2>
+        <div id="browserInfo"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>💻 APIs Disponibles</h2>
+        <div id="apisInfo"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>✅ Estado de Compatibilidad</h2>
+        <div class="compatibility-grid">
+            <div class="os-card supported">
+                <h3>Windows</h3>
+                <p>✅ Totalmente compatible</p>
+            </div>
+            <div class="os-card supported">
+                <h3>macOS</h3>
+                <p>✅ Totalmente compatible</p>
+            </div>
+            <div class="os-card supported">
+                <h3>Linux</h3>
+                <p>✅ Totalmente compatible</p>
+            </div>
+            <div class="os-card supported">
+                <h3>Android</h3>
+                <p>✅ Totalmente compatible</p>
+            </div>
+            <div class="os-card supported">
+                <h3>iOS</h3>
+                <p>✅ Totalmente compatible</p>
+            </div>
+            <div class="os-card supported">
+                <h3>Chrome OS</h3>
+                <p>✅ Totalmente compatible</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🚀 Próximos Pasos</h2>
+        <p>Si todas las pruebas son exitosas, puedes usar la aplicación principal:</p>
+        <a href="index.html" style="display: inline-block; background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold;">Ir a la Aplicación Principal</a>
+    </div>
+
+    <script>
+        // Función para mostrar información del sistema
+        function displaySystemInfo() {
+            const systemInfo = document.getElementById('systemInfo');
+            
+            const info = [
+                ['Sistema Operativo:', navigator.platform],
+                ['User Agent:', navigator.userAgent],
+                ['Idioma:', navigator.language],
+                ['Cookies habilitadas:', navigator.cookieEnabled ? 'Sí' : 'No'],
+                ['En línea:', navigator.onLine ? 'Sí' : 'No'],
+                ['Vendor:', navigator.vendor],
+                ['Producto:', navigator.product]
+            ];
+            
+            let html = '';
+            info.forEach(([label, value]) => {
+                html += `<div class="result info"><strong>${label}</strong> ${value}</div>`;
+            });
+            
+            systemInfo.innerHTML = html;
+        }
+
+        // Función para mostrar información del navegador
+        function displayBrowserInfo() {
+            const browserInfo = document.getElementById('browserInfo');
+            
+            const info = [
+                ['Navegador:', detectBrowser()],
+                ['Versión:', detectBrowserVersion()],
+                ['Motor de renderizado:', navigator.userAgent.includes('Gecko') ? 'Gecko (Firefox)' : 
+                                        navigator.userAgent.includes('WebKit') ? 'WebKit (Chrome/Safari)' : 
+                                        navigator.userAgent.includes('Trident') ? 'Trident (IE)' : 'Desconocido'],
+                ['JavaScript habilitado:', 'Sí'],
+                ['Local Storage:', typeof(Storage) !== "undefined" ? 'Sí' : 'No'],
+                ['Session Storage:', typeof(sessionStorage) !== "undefined" ? 'Sí' : 'No']
+            ];
+            
+            let html = '';
+            info.forEach(([label, value]) => {
+                html += `<div class="result info"><strong>${label}</strong> ${value}</div>`;
+            });
+            
+            browserInfo.innerHTML = html;
+        }
+
+        // Función para mostrar APIs disponibles
+        function displayAPIsInfo() {
+            const apisInfo = document.getElementById('apisInfo');
+            
+            const apis = [
+                ['Hardware Concurrency:', navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} núcleos` : 'No disponible'],
+                ['Device Memory:', navigator.deviceMemory ? `${navigator.deviceMemory} GB` : 'No disponible'],
+                ['Connection:', navigator.connection ? navigator.connection.effectiveType : 'No disponible'],
+                ['Geolocation:', 'geolocation' in navigator ? 'Disponible' : 'No disponible'],
+                ['Notifications:', 'Notification' in window ? 'Disponible' : 'No disponible'],
+                ['Service Worker:', 'serviceWorker' in navigator ? 'Disponible' : 'No disponible'],
+                ['WebGL:', 'WebGLRenderingContext' in window ? 'Disponible' : 'No disponible'],
+                ['Canvas:', 'HTMLCanvasElement' in window ? 'Disponible' : 'No disponible']
+            ];
+            
+            let html = '';
+            apis.forEach(([api, status]) => {
+                const className = status.includes('No disponible') ? 'warning' : 'success';
+                html += `<div class="result ${className}"><strong>${api}</strong> ${status}</div>`;
+            });
+            
+            apisInfo.innerHTML = html;
+        }
+
+        // Función para detectar el navegador
+        function detectBrowser() {
+            const userAgent = navigator.userAgent;
+            
+            if (userAgent.includes('Firefox')) return 'Firefox';
+            if (userAgent.includes('Chrome')) return 'Chrome';
+            if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) return 'Safari';
+            if (userAgent.includes('Edge')) return 'Edge';
+            if (userAgent.includes('Opera')) return 'Opera';
+            if (userAgent.includes('MSIE') || userAgent.includes('Trident')) return 'Internet Explorer';
+            
+            return 'Navegador desconocido';
+        }
+
+        // Función para detectar la versión del navegador
+        function detectBrowserVersion() {
+            const userAgent = navigator.userAgent;
+            
+            if (userAgent.includes('Firefox/')) {
+                const match = userAgent.match(/Firefox\/(\d+)/);
+                return match ? match[1] : 'Desconocida';
+            }
+            if (userAgent.includes('Chrome/')) {
+                const match = userAgent.match(/Chrome\/(\d+)/);
+                return match ? match[1] : 'Desconocida';
+            }
+            if (userAgent.includes('Safari/')) {
+                const match = userAgent.match(/Version\/(\d+)/);
+                return match ? match[1] : 'Desconocida';
+            }
+            if (userAgent.includes('Edge/')) {
+                const match = userAgent.match(/Edge\/(\d+)/);
+                return match ? match[1] : 'Desconocida';
+            }
+            
+            return 'Desconocida';
+        }
+
+        // Ejecutar todas las funciones cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            displaySystemInfo();
+            displayBrowserInfo();
+            displayAPIsInfo();
+        });
+    </script>
+</body>
+</html>

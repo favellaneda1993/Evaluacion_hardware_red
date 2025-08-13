@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Hardware y Red</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>EVALUACIÓN DE HARDWARE Y RED</h1>
+            <p class="subtitle">Compatible con Windows, macOS, Linux, Android, iOS y más</p>
+        </div>
+
+        <!-- Formulario de nombre de usuario -->
+        <div class="user-form" id="userForm">
+            <h2>Ingrese su nombre</h2>
+            <input type="text" id="userName" placeholder="Nombre completo" required>
+            <button onclick="startEvaluation()">Iniciar Evaluación</button>
+            <div class="compatibility-info">
+                <p>✅ Funciona en cualquier equipo: Windows, macOS, Linux, Android, iOS</p>
+                <p>✅ Compatible con todos los navegadores modernos</p>
+                <p>✅ No requiere instalación ni permisos especiales</p>
+            </div>
+        </div>
+
+        <!-- Resultados de la evaluación -->
+        <div class="results" id="results" style="display: none;">
+            <div class="result-header">
+                <h2>RESULTADO DE EVALUACIÓN</h2>
+                <p id="evaluationDate"></p>
+            </div>
+
+            <!-- Evaluación del Equipo -->
+            <div class="evaluation-section">
+                <h3>EVALUACIÓN DEL EQUIPO</h3>
+                <div class="evaluation-grid">
+                    <div class="evaluation-item">
+                        <span class="label">Sistema Operativo:</span>
+                        <span class="value" id="osInfo">Evaluando...</span>
+                    </div>
+                    <div class="evaluation-item">
+                        <span class="label">Arquitectura:</span>
+                        <span class="value" id="architecture">Evaluando...</span>
+                    </div>
+                    <div class="evaluation-item">
+                        <span class="label">Procesador:</span>
+                        <span class="value" id="processor">Evaluando...</span>
+                    </div>
+                    <div class="evaluation-item">
+                        <span class="label">Memoria:</span>
+                        <span class="value" id="ram">Evaluando...</span>
+                    </div>
+                    <div class="evaluation-item">
+                        <span class="label">Disco:</span>
+                        <span class="value" id="disk">Evaluando...</span>
+                    </div>
+                    <div class="evaluation-item">
+                        <span class="label">Estado del equipo:</span>
+                        <span class="value status" id="equipmentStatus">Evaluando...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluación de Internet -->
+            <div class="evaluation-section">
+                <h3>EVALUACIÓN DE INTERNET</h3>
+                <div class="evaluation-grid">
+                    <div class="evaluation-item">
+                        <span class="label">Descarga Mbps:</span>
+                        <span class="value" id="downloadSpeed">Evaluando...</span>
+                    </div>
+                    <div class="evaluation-item">
+                        <span class="label">Carga Mbps:</span>
+                        <span class="value" id="uploadSpeed">Evaluando...</span>
+                    </div>
+                    <div class="evaluation-item">
+                        <span class="label">Latencia:</span>
+                        <span class="value" id="latency">Evaluando...</span>
+                    </div>
+                    <div class="evaluation-item">
+                        <span class="label">Estado de internet:</span>
+                        <span class="value status" id="internetStatus">Evaluando...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="export-section">
+                <button onclick="exportToExcel()" class="export-btn">Exportar a Excel</button>
+                <button onclick="resetForm()" class="reset-btn">Nueva Evaluación</button>
+            </div>
+        </div>
+
+        <!-- Indicador de carga -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Evaluando equipo y red...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

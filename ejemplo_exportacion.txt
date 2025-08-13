@@ -1,0 +1,29 @@
+EJEMPLO DE EXPORTACIÓN A EXCEL
+================================
+
+La aplicación exportará los resultados en el siguiente formato:
+
+RESULTADO DE EVALUACIÓN
+Fecha: 13/08/2025 09:40:04
+Usuario: [Nombre del Usuario]
+
+EVALUACIÓN DEL EQUIPO
+Sistema Operativo: Windows 11
+Arquitectura: 64-bit
+Procesador: 8 núcleos detectados
+Memoria: 8 GB RAM
+Disco: Espacio en disco detectado
+Estado del equipo: APROBADO
+
+EVALUACIÓN DE INTERNET
+Descarga Mbps: 148.69
+Carga Mbps: 123.58
+Latencia: 2
+Estado de internet: APROBADO
+
+NOTAS:
+- El archivo se guardará con el nombre: Evaluacion_Hardware_Red_[Nombre]_[Fecha].xlsx
+- Las columnas se ajustarán automáticamente al contenido
+- Los estados se mostrarán claramente como APROBADO o DESAPROBADO
+- La fecha y hora se incluirán automáticamente
+- El formato será compatible con Excel, LibreOffice y Google Sheets
